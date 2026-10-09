@@ -5,7 +5,7 @@ export class AppGlobals {
     readonly baseAppUrl: string = "http://localhost:5000";
     readonly localAppUrl: string = "http://localhost:5000";
     // readonly localAppUrl        : string    =  "http://192.168.1.149:7081/";
-    readonly isLocalApp: boolean = true
+    readonly isLocalApp: boolean = false
     readonly url: string = this.isLocalApp ? this.localAppUrl : this.baseAppUrl;
     readonly version: string = "6.3.3"
     readonly branchTempId: string = "4"     //|| BRANCH STAFF DETAILS TEMPLATE
