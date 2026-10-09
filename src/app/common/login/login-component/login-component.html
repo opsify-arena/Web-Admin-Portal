@@ -1,0 +1,18 @@
+<div class="login">
+    <div class="box">
+        <h1>Admin Panel</h1>
+        <p class="muted">Sign in to continue</p>
+        <form (ngSubmit)="login()">
+            <div class="field">
+                <label>Email or Mobile</label>
+                <input name="login" [(ngModel)]="userId" required>
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <input type="password" name="password" [(ngModel)]="password" required>
+            </div>
+            <p *ngIf="error" class="err">{{error}}</p>
+            <button class="btn primary" style="width:100%">Login</button>
+        </form>
+    </div>
+</div>
