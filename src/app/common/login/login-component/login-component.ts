@@ -33,18 +33,16 @@ export class LoginComponent implements OnInit {
   ) {
     // this.clearFields();
   }
-  ngOnInit(): void {
-    throw new Error('Method not implemented.');
-  }
+  ngOnInit(): void {}
 
   login(){
-    if(this.login=="" || this.password==""){
+    if(this.userId=="" || this.password==""){
       this.error="Please enter login and password";
       return;
     }
 
     var data = {
-      "username": this.login,
+      "username": this.userId,
       "password": this.password
     }
     
