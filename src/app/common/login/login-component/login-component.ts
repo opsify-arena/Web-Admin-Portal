@@ -1,13 +1,17 @@
 import { CommonModule } from '@angular/common';
+// import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 import { Component, inject, OnInit } from '@angular/core'; 
-import { FormsModule } from '@angular/forms'; 
+ 
 import { Router } from '@angular/router'; 
-// import { CookieService } from 'ngx-cookie-service';
+import { CookieService } from 'ngx-cookie-service';
 import { DbinteceptorService } from '../../../dbinteceptor.service';
 import { AppGlobals } from '../../../app.global';
 import { HttpClient } from '@angular/common/http';
+import { App } from '../../../app';
 // import { AuthService } from '../../core/auth.service';
 // import { ToastrService } from 'ngx-toastr';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-login-component',
@@ -22,12 +26,12 @@ export class LoginComponent implements OnInit {
   error:any="";
 
   constructor(
-    // public app: AppComponent,
+    public app: App,
     private global: AppGlobals,
-    // private dialog: MatDialog,
+    private dialog: MatDialog,
     private db: DbinteceptorService,
     private router: Router,
-    // private _cookie: CookieService,
+    private _cookie: CookieService,
     // private toast: ToastrService,
     private http: HttpClient
   ) {
