@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
 })
 export class AppGlobals {
     readonly baseAppUrl: string = "http://localhost:4000";
-    readonly localAppUrl: string = "http://localhost:5000";
+    readonly localAppUrl: string = "https://localhost:62330";
     // readonly localAppUrl        : string    =  "http://192.168.1.149:7081/";
     readonly isLocalApp: boolean = true
     readonly url: string = this.isLocalApp ? this.localAppUrl : this.baseAppUrl;
@@ -22,5 +22,5 @@ export class AppGlobals {
     // readonly branchteamGradeTmp: string = "24"    //|| BRANCH SCORE GRADING
     // readonly rbhGradingTempId: string = "18"    //|| RBH SCORE GRADING
     // readonly avgFile: string = "9999"  //|| AVERAGE FILE
-}   
+}
 // =======
