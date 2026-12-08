@@ -1,0 +1,26 @@
+.admin-layout {
+  min-height: 100vh;
+  background: #f5f7fb;
+  padding: 12px;
+  display: flex;
+  gap: 12px;
+}
+
+.workspace {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(100vh - 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  .workspace {
+    min-height: auto;
+  }
+}

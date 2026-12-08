@@ -48,10 +48,7 @@ export class LoginComponent implements OnInit {
       this.toast.warning(this.error);
       return;
     }
-
     this.error = "";
-
-
     var data = {
       "Login": this.userId,
       "Password": this.password
@@ -62,8 +59,18 @@ export class LoginComponent implements OnInit {
         console.log(res.message, "AAAAAAAAAAAA");
         if (res.message == "Login successful") {
 
-          this.toast.success("Login Successfully");
-          console.log("Login successful");
+          this.toast.success("Login successful");
+
+          this._cookie.set('data', JSON.stringify(res));
+          this._cookie.set('token', res.token);
+          this._cookie.set('userId', res.user.id);
+          this._cookie.set('userName', res.user.name);
+          this._cookie.set('email', res.user.email);
+          this._cookie.set('mobile', res.user.mobile);
+          this._cookie.set('role', res.user.role);
+
+          this.router.navigate(['/dashboard']);
+
 
         } else {
           this.toast.error(res.message);

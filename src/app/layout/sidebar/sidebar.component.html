@@ -1,0 +1,125 @@
+<aside class="sidebar" [class.collapsed]="collapsed">
+  <button
+    type="button"
+    class="collapse-btn"
+    (click)="toggleCollapsed()"
+    [attr.aria-label]="collapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+    [attr.title]="collapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+  >
+    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 3 12 9 6" />
+      <polyline points="15 6 21 12 15 18" />
+    </svg>
+  </button>
+
+  <div class="sidebar-brand" *ngIf="!collapsed">
+    <div class="brand-wordmark" aria-label="OPSIFY">
+      <span>O</span><span>P</span><span>S</span><span class="letter-i"><span class="i-dot"></span><span class="i-stem"></span></span><span>F</span><span>Y</span>
+    </div>
+    <div class="brand-tagline">
+      <span class="line"></span>
+      <span class="tagline-text">SPORTS &amp; EVENTS</span>
+      <span class="line"></span>
+    </div>
+  </div>
+
+  <div class="sidebar-brand-mini" *ngIf="collapsed" title="OPSIFY Sports & Events">
+    <span>O</span>
+  </div>
+
+  <div class="search-box" *ngIf="!collapsed">
+    <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8" />
+      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+    </svg>
+    <input
+      id="sidebar-search"
+      type="text"
+      [(ngModel)]="searchQuery"
+      placeholder="Search"
+      aria-label="Search sidebar menu"
+    />
+    <span class="shortcut-badge">⌘F</span>
+  </div>
+
+  <a
+    *ngIf="showDashboardItem"
+    [routerLink]="dashboardItem.route"
+    class="dashboard-pill"
+    [class.active]="isRouteActive(dashboardItem.route)"
+    [attr.data-tooltip]="collapsed ? dashboardItem.label : null"
+    [attr.title]="collapsed ? dashboardItem.label : null"
+  >
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+      <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+    </svg>
+    <span *ngIf="!collapsed">{{ dashboardItem.label }}</span>
+  </a>
+
+  <nav class="nav-sections" aria-label="Sidebar navigation">
+    <div class="nav-section" *ngFor="let section of filteredSections">
+      <button
+        type="button"
+        class="section-header"
+        [class.section-active]="isSectionActive(section)"
+        (click)="toggleSection(section)"
+        [attr.aria-expanded]="section.expanded"
+        [attr.data-tooltip]="collapsed ? section.label : null"
+        [attr.title]="collapsed ? section.label : null"
+      >
+        <span class="section-title-group">
+          <svg *ngIf="section.icon === 'master'" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M19 8v6M22 11h-6" />
+          </svg>
+          <svg *ngIf="section.icon === 'data-feeding'" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18" />
+            <path d="m7 14 4-4 4 4 5-6" />
+          </svg>
+          <svg *ngIf="section.icon === 'events'" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <span *ngIf="!collapsed">{{ section.label }}</span>
+        </span>
+
+        <svg
+          *ngIf="!collapsed"
+          class="chevron"
+          [class.rotated]="!section.expanded"
+          viewBox="0 0 24 24"
+          width="15"
+          height="15"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </button>
+
+      <ul class="section-items" *ngIf="section.expanded && !collapsed">
+        <li *ngFor="let item of section.children">
+          <a
+            [routerLink]="item.route"
+            class="nav-item"
+            [class.active]="isRouteActive(item.route)"
+          >
+            <span class="dot"></span>
+            <span>{{ item.label }}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <p class="empty-search" *ngIf="!collapsed && !showDashboardItem && filteredSections.length === 0">
+      No menu items found
+    </p>
+  </nav>
+</aside>

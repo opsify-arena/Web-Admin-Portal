@@ -1,0 +1,31 @@
+<header class="topbar-card">
+  <div class="page-heading">
+    <h1>{{ displayTitle }}</h1>
+    <p>{{ displayDescription }}</p>
+  </div>
+
+  <div class="profile-area">
+    <button
+      type="button"
+      class="avatar-btn"
+      (click)="toggleUserMenu()"
+      [attr.aria-expanded]="userMenuOpen"
+      aria-label="Account menu"
+      title="Account menu"
+    >
+      <span class="avatar-ring">
+        <span class="avatar-initials">{{ userInitials }}</span>
+      </span>
+    </button>
+
+    <div class="user-dropdown" *ngIf="userMenuOpen">
+      <div class="user-meta">
+        <span class="user-name">{{ userName }}</span>
+        <span class="user-role">{{ userRole }}</span>
+      </div>
+      <button type="button" class="logout-btn" (click)="logout()">
+        Log out
+      </button>
+    </div>
+  </div>
+</header>
