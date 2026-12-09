@@ -1,0 +1,120 @@
+<div class="role-dialog">
+  <div class="dialog-header">
+    <div>
+      <h2>{{ dialogTitle }}</h2>
+      <p>
+        {{
+          isEditMode
+            ? 'Update role name, description, and active status.'
+            : 'Create a new role for the admin portal.'
+        }}
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="close-btn"
+      (click)="onCancel()"
+      [disabled]="isSubmitting()"
+      aria-label="Close dialog"
+    >
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="dialog-form">
+    <div class="form-field" *ngIf="isEditMode">
+      <label for="roleid">Role ID</label>
+      <input
+        id="roleid"
+        type="text"
+        formControlName="roleid"
+        readonly
+        class="readonly-input"
+      />
+    </div>
+
+    <div class="form-field">
+      <label for="roleName">
+        Name <span class="required">*</span>
+      </label>
+      <input
+        id="roleName"
+        type="text"
+        formControlName="name"
+        placeholder="Enter role name"
+        [class.invalid]="
+          form.get('name')?.invalid &&
+          (form.get('name')?.touched || form.get('name')?.dirty)
+        "
+      />
+      <span
+        class="field-error"
+        *ngIf="
+          form.get('name')?.hasError('required') &&
+          (form.get('name')?.touched || form.get('name')?.dirty)
+        "
+      >
+        Role name is required.
+      </span>
+      <span
+        class="field-error"
+        *ngIf="form.get('name')?.hasError('maxlength')"
+      >
+        Role name cannot exceed 100 characters.
+      </span>
+    </div>
+
+    <div class="form-field">
+      <label for="roleDescription">Description</label>
+      <textarea
+        id="roleDescription"
+        rows="3"
+        formControlName="description"
+        placeholder="Enter role description"
+      ></textarea>
+      <span
+        class="field-error"
+        *ngIf="form.get('description')?.hasError('maxlength')"
+      >
+        Description cannot exceed 500 characters.
+      </span>
+    </div>
+
+    <div class="form-field status-field">
+      <label for="roleIsActive">Status</label>
+      <div class="status-control">
+        <select id="roleIsActive" formControlName="isActive">
+          <option [ngValue]="true">Active</option>
+          <option [ngValue]="false">Inactive</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="api-error" *ngIf="apiError()" role="alert">
+      {{ apiError() }}
+    </div>
+
+    <div class="dialog-actions">
+      <button
+        type="button"
+        class="btn btn-cancel"
+        (click)="onCancel()"
+        [disabled]="isSubmitting()"
+      >
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="isSubmitting()"
+      >
+        <span class="spinner" *ngIf="isSubmitting()" aria-hidden="true"></span>
+        <span>{{ submitLabel }}</span>
+      </button>
+    </div>
+  </form>
+</div>

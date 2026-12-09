@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { AuthGuard } from './auth.guard';
 import { LoginComponent } from './common/login/login-component/login-component';
+import { RolesComponent } from './pages/master/roles/roles-component/roles-component';
 import { AdminLayoutComponent } from './layout/admin-layout/admin-layout.component';
 
 export const routes: Routes = [
@@ -23,10 +24,7 @@ export const routes: Routes = [
         children: [
           {
             path: 'roles',
-            loadComponent: () =>
-              import('./pages/master/roles/roles.component').then(
-                (m) => m.RolesComponent,
-              ),
+            component: RolesComponent,
           },
           {
             path: 'users',

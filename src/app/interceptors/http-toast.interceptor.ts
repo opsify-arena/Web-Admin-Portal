@@ -1,9 +1,19 @@
-import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
+import {
+  HttpContextToken,
+  HttpErrorResponse,
+  HttpInterceptorFn,
+} from '@angular/common/http';
 import { inject } from '@angular/core';
 import { catchError, throwError } from 'rxjs';
 import { ToastService } from '../services/toast.service';
 
+export const SKIP_HTTP_ERROR_TOAST = new HttpContextToken<boolean>(() => false);
+
 export const httpToastInterceptor: HttpInterceptorFn = (req, next) => {
+  if (req.context.get(SKIP_HTTP_ERROR_TOAST)) {
+    return next(req);
+  }
+
   const toast = inject(ToastService);
 
   return next(req).pipe(
