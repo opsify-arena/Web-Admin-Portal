@@ -1,10 +1,16 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpContext, HttpHeaders } from '@angular/common/http';
+import {
+  HttpClient,
+  HttpContext,
+  HttpHeaders,
+  HttpParams,
+} from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { CookieService } from 'ngx-cookie-service';
 import { AppGlobals } from './app.global';
 import { SKIP_HTTP_ERROR_TOAST } from './interceptors/http-toast.interceptor';
 import { CreateRoleRequest, UpdateRoleRequest } from './models/role.model';
+import { CreateUserRequest, UpdateUserRequest } from './models/user.model';
 
 @Injectable({
   providedIn: 'root',
@@ -16,10 +22,11 @@ export class DbinteceptorService {
   constructor(
     private http: HttpClient,
     private _global: AppGlobals,
-  ) { }
+  ) {}
 
   private _login = this.url + '/api/auth/login';
   private _roles = this.url + '/api/roles';
+  private _users = this.url + '/api/users';
 
   private getAuthToken(): string {
     const directToken = this.cookie.get('token');
@@ -56,7 +63,7 @@ export class DbinteceptorService {
     return headers;
   }
 
-  private getRolesRequestContext(): HttpContext {
+  private getSkipToastContext(): HttpContext {
     return new HttpContext().set(SKIP_HTTP_ERROR_TOAST, true);
   }
 
@@ -77,7 +84,7 @@ export class DbinteceptorService {
       observe: 'body',
       withCredentials: false,
       headers: this.getHeaders(),
-      context: this.getRolesRequestContext(),
+      context: this.getSkipToastContext(),
     });
   }
 
@@ -86,7 +93,7 @@ export class DbinteceptorService {
       observe: 'body',
       withCredentials: false,
       headers: this.getHeaders(),
-      context: this.getRolesRequestContext(),
+      context: this.getSkipToastContext(),
     });
   }
 
@@ -95,7 +102,7 @@ export class DbinteceptorService {
       observe: 'body',
       withCredentials: false,
       headers: this.getHeaders(),
-      context: this.getRolesRequestContext(),
+      context: this.getSkipToastContext(),
     });
   }
 
@@ -104,7 +111,87 @@ export class DbinteceptorService {
       observe: 'body',
       withCredentials: false,
       headers: this.getHeaders(),
-      context: this.getRolesRequestContext(),
+      context: this.getSkipToastContext(),
+    });
+  }
+
+  getUsers(): Observable<any> {
+    return this.http.get<any>(this._users, {
+      observe: 'body',
+      withCredentials: false,
+      headers: this.getHeaders(),
+      context: this.getSkipToastContext(),
+    });
+  }
+
+  getUserById(id: number): Observable<any> {
+    return this.http.get<any>(`${this._users}/${id}`, {
+      observe: 'body',
+      withCredentials: false,
+      headers: this.getHeaders(),
+      context: this.getSkipToastContext(),
+    });
+  }
+
+  getUsersByName(name: string): Observable<any> {
+    const params = new HttpParams().set('name', name);
+    return this.http.get<any>(this._users, {
+      observe: 'body',
+      withCredentials: false,
+      headers: this.getHeaders(),
+      params,
+      context: this.getSkipToastContext(),
+    });
+  }
+
+  getUsersByMobile(mobile: string): Observable<any> {
+    const params = new HttpParams().set('mobile', mobile);
+    return this.http.get<any>(this._users, {
+      observe: 'body',
+      withCredentials: false,
+      headers: this.getHeaders(),
+      params,
+      context: this.getSkipToastContext(),
+    });
+  }
+
+  getUsersByRole(role: string): Observable<any> {
+    const params = new HttpParams().set('role', role);
+    return this.http.get<any>(this._users, {
+      observe: 'body',
+      withCredentials: false,
+      headers: this.getHeaders(),
+      params,
+      context: this.getSkipToastContext(),
+    });
+  }
+
+  getUsersByStatus(isActive: boolean): Observable<any> {
+    const params = new HttpParams().set('isActive', String(isActive));
+    return this.http.get<any>(this._users, {
+      observe: 'body',
+      withCredentials: false,
+      headers: this.getHeaders(),
+      params,
+      context: this.getSkipToastContext(),
+    });
+  }
+
+  createUser(body: CreateUserRequest): Observable<any> {
+    return this.http.post<any>(this._users, body, {
+      observe: 'body',
+      withCredentials: false,
+      headers: this.getHeaders(),
+      context: this.getSkipToastContext(),
+    });
+  }
+
+  updateUser(id: number, body: UpdateUserRequest): Observable<any> {
+    return this.http.put<any>(`${this._users}/${id}`, body, {
+      observe: 'body',
+      withCredentials: false,
+      headers: this.getHeaders(),
+      context: this.getSkipToastContext(),
     });
   }
 }

@@ -1,0 +1,265 @@
+<div class="user-dialog">
+  <div class="dialog-header">
+    <div>
+      <h2>{{ dialogTitle }}</h2>
+      <p>
+        {{
+          isEditMode
+            ? 'Update user profile details, role assignment, and status.'
+            : 'Create a new user account and assign an active role.'
+        }}
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="close-btn"
+      (click)="onCancel()"
+      [disabled]="isSubmitting()"
+      aria-label="Close dialog"
+    >
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="dialog-form">
+    <div class="form-grid">
+      <div class="form-field" *ngIf="isEditMode">
+        <label for="userid">User ID</label>
+        <input
+          id="userid"
+          type="text"
+          formControlName="userid"
+          readonly
+          class="readonly-input"
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="fullName">
+          Full Name <span class="required">*</span>
+        </label>
+        <input
+          id="fullName"
+          type="text"
+          formControlName="fullName"
+          placeholder="Enter full name"
+          [class.invalid]="
+            form.get('fullName')?.invalid &&
+            (form.get('fullName')?.touched || form.get('fullName')?.dirty)
+          "
+        />
+        <span
+          class="field-error"
+          *ngIf="
+            form.get('fullName')?.hasError('required') &&
+            (form.get('fullName')?.touched || form.get('fullName')?.dirty)
+          "
+        >
+          Full name is required.
+        </span>
+      </div>
+
+      <div class="form-field">
+        <label for="mobile">
+          Mobile <span class="required">*</span>
+        </label>
+        <input
+          id="mobile"
+          type="text"
+          inputmode="numeric"
+          formControlName="mobile"
+          placeholder="Enter mobile number"
+          [class.invalid]="
+            form.get('mobile')?.invalid &&
+            (form.get('mobile')?.touched || form.get('mobile')?.dirty)
+          "
+        />
+        <span
+          class="field-error"
+          *ngIf="
+            form.get('mobile')?.hasError('required') &&
+            (form.get('mobile')?.touched || form.get('mobile')?.dirty)
+          "
+        >
+          Mobile number is required.
+        </span>
+        <span
+          class="field-error"
+          *ngIf="
+            form.get('mobile')?.hasError('pattern') &&
+            (form.get('mobile')?.touched || form.get('mobile')?.dirty)
+          "
+        >
+          Enter a valid numeric mobile number (7–15 digits).
+        </span>
+      </div>
+
+      <div class="form-field">
+        <label for="email">
+          Email <span class="required">*</span>
+        </label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="Enter email address"
+          [class.invalid]="
+            form.get('email')?.invalid &&
+            (form.get('email')?.touched || form.get('email')?.dirty)
+          "
+        />
+        <span
+          class="field-error"
+          *ngIf="
+            form.get('email')?.hasError('required') &&
+            (form.get('email')?.touched || form.get('email')?.dirty)
+          "
+        >
+          Email is required.
+        </span>
+        <span
+          class="field-error"
+          *ngIf="
+            form.get('email')?.hasError('email') &&
+            (form.get('email')?.touched || form.get('email')?.dirty)
+          "
+        >
+          Enter a valid email address.
+        </span>
+      </div>
+
+      <div class="form-field">
+        <label for="roleId">
+          Role <span class="required">*</span>
+        </label>
+        <div class="select-wrap">
+          <select
+            id="roleId"
+            formControlName="roleId"
+            [class.invalid]="
+              form.get('roleId')?.invalid &&
+              (form.get('roleId')?.touched || form.get('roleId')?.dirty)
+            "
+          >
+            <option value="" disabled>
+              {{ isLoadingRoles() ? 'Loading active roles...' : 'Select an active role' }}
+            </option>
+            <option *ngFor="let role of activeRoles()" [ngValue]="role.roleid">
+              {{ role.name }}
+            </option>
+          </select>
+        </div>
+        <span class="hint-text" *ngIf="isLoadingRoles()">
+          Fetching active roles...
+        </span>
+        <span class="field-error" *ngIf="rolesError()">
+          {{ rolesError() }}
+        </span>
+        <span
+          class="field-error"
+          *ngIf="
+            !rolesError() &&
+            form.get('roleId')?.hasError('required') &&
+            (form.get('roleId')?.touched || form.get('roleId')?.dirty)
+          "
+        >
+          Role selection is required.
+        </span>
+      </div>
+
+      <div class="form-field">
+        <label for="password">
+          Password
+          <span class="required" *ngIf="!isEditMode">*</span>
+        </label>
+        <div class="password-wrap">
+          <input
+            id="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            formControlName="password"
+            [placeholder]="
+              isEditMode
+                ? 'Enter password or leave blank to keep existing'
+                : 'Enter password (min 6 characters)'
+            "
+            autocomplete="new-password"
+            [class.invalid]="
+              form.get('password')?.invalid &&
+              (form.get('password')?.touched || form.get('password')?.dirty)
+            "
+          />
+          <button
+            type="button"
+            class="toggle-password"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+          >
+            <svg *ngIf="!showPassword()" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+              <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+              <line x1="1" y1="1" x2="23" y2="23" />
+            </svg>
+            <svg *ngIf="showPassword()" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+        <span
+          class="field-error"
+          *ngIf="
+            form.get('password')?.hasError('required') &&
+            (form.get('password')?.touched || form.get('password')?.dirty)
+          "
+        >
+          Password is required.
+        </span>
+        <span
+          class="field-error"
+          *ngIf="
+            form.get('password')?.hasError('minlength') &&
+            (form.get('password')?.touched || form.get('password')?.dirty)
+          "
+        >
+          Password must be at least 6 characters.
+        </span>
+      </div>
+
+      <div class="form-field">
+        <label for="userIsActive">Status</label>
+        <select id="userIsActive" formControlName="isActive">
+          <option [ngValue]="true">Active</option>
+          <option [ngValue]="false">Inactive</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="api-error" *ngIf="apiError()" role="alert">
+      {{ apiError() }}
+    </div>
+
+    <div class="dialog-actions">
+      <button
+        type="button"
+        class="btn btn-cancel"
+        (click)="onCancel()"
+        [disabled]="isSubmitting()"
+      >
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="isSubmitting() || isLoadingRoles()"
+      >
+        <span class="spinner" *ngIf="isSubmitting()" aria-hidden="true"></span>
+        <span>{{ submitLabel }}</span>
+      </button>
+    </div>
+  </form>
+</div>

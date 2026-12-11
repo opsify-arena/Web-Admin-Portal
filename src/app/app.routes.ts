@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { AuthGuard } from './auth.guard';
 import { LoginComponent } from './common/login/login-component/login-component';
 import { RolesComponent } from './pages/master/roles/roles-component/roles-component';
+import { UsersComponent } from './pages/master/users/users-component/users-component';
 import { AdminLayoutComponent } from './layout/admin-layout/admin-layout.component';
 
 export const routes: Routes = [
@@ -28,10 +29,7 @@ export const routes: Routes = [
           },
           {
             path: 'users',
-            loadComponent: () =>
-              import('./pages/master/users/users.component').then(
-                (m) => m.UsersComponent,
-              ),
+            component: UsersComponent,
           },
           {
             path: 'supporters',

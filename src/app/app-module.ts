@@ -12,6 +12,8 @@ import { AppGlobals } from './app.global';
 import { LoginComponent } from './common/login/login-component/login-component';
 import { RolesComponent } from './pages/master/roles/roles-component/roles-component';
 import { RoleDialogComponent } from './pages/master/roles/role-dialog-component/role-dialog-component';
+import { UsersComponent } from './pages/master/users/users-component/users-component';
+import { UserDialogComponent } from './pages/master/users/user-dialog-component/user-dialog-component';
 import { httpToastInterceptor } from './interceptors/http-toast.interceptor';
 
 @NgModule({
@@ -20,6 +22,8 @@ import { httpToastInterceptor } from './interceptors/http-toast.interceptor';
     LoginComponent,
     RolesComponent,
     RoleDialogComponent,
+    UsersComponent,
+    UserDialogComponent,
   ],
   imports: [
     BrowserModule,
